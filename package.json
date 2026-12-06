@@ -1,0 +1,20 @@
+{
+  "name": "fairsplit-ride",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FairSplit Ride - Smart Ride Sharing and Dynamic Fare Splitting System by Prashant Agnihotri",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "npm --prefix client install && npm --prefix client run build",
+    "start": "npm --prefix server start"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

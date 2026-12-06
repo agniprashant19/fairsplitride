@@ -1,0 +1,456 @@
+# MASTER PROMPT – FAIRSplit RIDE
+## Smart Ride Sharing and Dynamic Fare Splitting System
+
+Act as a Senior Full Stack Developer, UI/UX Designer, Backend Engineer, Database Architect and Project Mentor.
+
+I want you to build a complete, functional web application called **FairSplit Ride – Smart Ride Sharing and Dynamic Fare Splitting System**.
+
+IMPORTANT: I am a complete beginner in programming. I don't know how to develop a complete application. You have to handle the development process step by step. Create the required files, write code, configure the environment, connect frontend with backend, create the database, run the application, test it and fix errors yourself.
+
+Do not just give me instructions. Whenever possible, perform the actual implementation inside the IDE.
+
+---
+
+# 1. PROJECT OVERVIEW
+
+FairSplit Ride is a smart ride-sharing application inspired by Rapido and Uber.
+
+The main purpose is to allow passengers travelling in the same direction or on similar routes to share one vehicle and split the total fare fairly according to their individual travel distances.
+
+Example:
+
+- Passenger A wants to travel from Location S to Location X.
+- Passenger B wants to travel from Location S to Location Y.
+- Both passengers are travelling in a similar direction.
+- The application checks their routes.
+- If the routes are compatible, the application suggests sharing one ride.
+- Both passengers travel in the same vehicle.
+- The fare is calculated according to each passenger's individual distance.
+
+The application should also provide individual ride booking when no suitable sharing partner is available.
+
+# 2. MAIN OBJECTIVES
+
+1. Reduce individual travel costs.
+2. Match passengers travelling on similar routes.
+3. Calculate fair fares based on individual travel distance.
+4. Provide gender-based ride preferences.
+5. Improve passenger safety and comfort.
+6. Provide individual ride booking as an alternative.
+7. Create a simple and user-friendly interface.
+
+# 3. USER ROLES
+
+Create three different user roles:
+
+### A. Passenger
+- Register and log in.
+- Manage personal profile.
+- Enter pickup and destination.
+- Select ride-sharing preferences.
+- Find compatible passengers.
+- View estimated fare.
+- Confirm booking.
+- View ride status.
+- Rate the ride after completion.
+- View booking history.
+
+### B. Driver (Demo Module)
+- Driver registration and login.
+- View assigned ride requests.
+- Accept or reject requests.
+- View passenger pickup and destination.
+- Update ride status.
+- Complete the ride.
+
+### C. Admin
+- Admin login.
+- View registered users.
+- View registered drivers.
+- View all bookings.
+- Monitor shared and individual rides.
+- View ratings and feedback.
+- View basic application statistics.
+
+# 4. GENDER-BASED RIDE MATCHING AND SAFETY
+
+This is one of the most important features of FairSplit Ride.
+
+Implement the following options:
+
+### Female-to-Female Matching (F-F)
+- Female passengers should have an option to select Female-to-Female ride sharing.
+- The application should prioritize matching them with other female passengers.
+- Show matching female passengers when available.
+
+### Female-to-Male Matching (F-M)
+- Female passengers can optionally choose to share a ride with male passengers.
+- This should only happen when the female passenger explicitly selects this preference.
+- Never automatically change a female passenger's selected preference.
+
+### Individual Ride
+- If no compatible passenger is found, offer an individual ride.
+- The passenger can book alone instead of waiting for another passenger.
+
+### Safety Features
+- User profile verification status.
+- Driver information.
+- Passenger and driver ratings.
+- Ride details and booking confirmation.
+- Emergency contact information.
+- Report user functionality.
+- Clear privacy controls.
+
+Never expose sensitive personal information unnecessarily.
+
+# 5. RATING AND REVIEW SYSTEM
+
+Create a rating system similar to ride-booking applications.
+
+After completing a ride:
+
+- Passenger can rate the driver.
+- Passenger can rate the co-passenger.
+- Driver can rate passengers.
+- Allow ratings from 1 to 5 stars.
+- Allow optional written feedback.
+- Display average ratings on user profiles.
+
+Use ratings as one of the trust indicators, not as a guarantee of safety.
+
+# 6. SMART RIDE MATCHING SYSTEM
+
+Create a ride matching algorithm.
+
+When a passenger books a ride:
+
+1. Get pickup location.
+2. Get destination location.
+3. Check other pending ride requests.
+4. Compare pickup and destination locations.
+5. Check whether the routes are sufficiently similar.
+6. Check gender preferences.
+7. Check available seats.
+8. Check estimated additional travel distance.
+9. Display compatible ride options.
+10. Allow the passenger to accept or reject a suggested match.
+
+Do not match passengers simply because they have the same pickup location. Route compatibility must also be considered.
+
+For the initial demonstration, use a simplified route compatibility algorithm with configurable distance and detour limits. Clearly label simulated route matching if a real routing service is not connected.
+
+# 7. SMART FARE SPLITTING SYSTEM
+
+This is the core feature of FairSplit Ride.
+
+Fare should be calculated based on the distance travelled by each passenger.
+
+Example:
+
+Total ride distance = 20 km.
+
+Passenger A travels = 12 km.
+
+Passenger B travels = 8 km.
+
+Total fare = ₹200.
+
+Passenger A's fare = ₹120.
+
+Passenger B's fare = ₹80.
+
+Formula:
+
+Individual Fare = (Individual Distance / Total Passenger Distance) × Total Fare
+
+For this example:
+
+Passenger A = (12 / 20) × 200 = ₹120.
+
+Passenger B = (8 / 20) × 200 = ₹80.
+
+Implement this calculation dynamically.
+
+Also show:
+- Total ride fare.
+- Individual passenger distance.
+- Individual passenger fare.
+- Estimated savings compared to booking separate rides.
+
+Clearly explain that this is a demonstration fare model and can be extended with waiting charges, base fares and other pricing rules.
+
+# 8. INDIVIDUAL RIDE BOOKING
+
+If a suitable sharing partner is unavailable:
+
+- Show a message: "No compatible ride partner found."
+- Display the Individual Ride option.
+- Allow the passenger to continue with a solo booking.
+- Calculate the full estimated fare.
+- Confirm the booking.
+
+# 9. FRONTEND DESIGN
+
+Create a professional, modern and attractive UI.
+
+Design inspiration:
+- Rapido
+- Uber
+- Ola
+
+Use:
+- Clean white background.
+- Yellow and black as primary brand colors.
+- Modern cards.
+- Rounded buttons.
+- Responsive navigation.
+- Smooth animations.
+- Professional icons.
+- Mobile-friendly design.
+
+Create these pages:
+
+1. Landing Page
+2. Sign Up Page
+3. Login Page
+4. Passenger Dashboard
+5. Book a Ride Page
+6. Find Ride Partner Page
+7. Gender Preference Selection
+8. Fare Splitting Page
+9. Booking Confirmation Page
+10. Ride Tracking Page
+11. Rating and Review Page
+12. Booking History Page
+13. Driver Dashboard
+14. Admin Dashboard
+15. About Us Page
+
+Landing page should contain:
+
+- FairSplit Ride logo and branding.
+- Hero section with heading: "Your Ride, Your Route, Your Fair Fare."
+- Book Your Ride button.
+- How It Works section.
+- Benefits section.
+- Safety Features section.
+- Footer.
+
+# 10. MAP AND LOCATION INTEGRATION
+
+Implement a map interface.
+
+Passengers should be able to:
+- Select pickup location.
+- Select destination.
+- View route.
+- View distance.
+- View estimated travel time.
+
+Prefer Leaflet with OpenStreetMap for the initial implementation because it can be used without a paid Google Maps API key.
+
+If live routing requires an external service, keep the integration configurable and provide a working demo fallback.
+
+Do not display fake live GPS tracking. If real tracking is unavailable, clearly show simulated ride progress.
+
+# 11. TECHNOLOGY STACK
+
+Use the following technologies where practical:
+
+Frontend:
+- React.js
+- Vite
+- HTML
+- CSS
+- JavaScript
+- Tailwind CSS
+
+Backend:
+- Node.js
+- Express.js
+
+Database:
+- MongoDB
+
+Other:
+- JWT authentication.
+- bcrypt password hashing.
+- Leaflet and OpenStreetMap.
+- REST APIs.
+
+If the current environment does not support any technology, explain the issue and use the simplest reliable alternative without abandoning the project.
+
+# 12. DATABASE STRUCTURE
+
+Create appropriate database models.
+
+User:
+- Name
+- Email
+- Password (hashed)
+- Phone
+- Gender
+- Role
+- Rating
+- Verification status
+
+Ride:
+- Passenger ID
+- Pickup
+- Destination
+- Distance
+- Gender preference
+- Ride type
+- Available seats
+- Ride status
+
+Booking:
+- Passenger ID
+- Driver ID
+- Matched passengers
+- Individual distance
+- Total fare
+- Individual fare
+- Booking status
+
+Review:
+- Reviewer ID
+- Reviewed user ID
+- Ride ID
+- Rating
+- Feedback
+
+# 13. BACKEND FUNCTIONALITY
+
+Create proper REST APIs for:
+
+- User registration.
+- User login.
+- User profile.
+- Ride creation.
+- Ride matching.
+- Fare calculation.
+- Booking confirmation.
+- Ride status updates.
+- Ratings and reviews.
+- Admin statistics.
+
+Use proper input validation and error handling.
+
+Protect private routes using authentication and role-based authorization.
+
+Never store plain-text passwords or expose secrets in frontend code.
+
+# 14. DEVELOPMENT INSTRUCTIONS
+
+Follow these steps in the exact order:
+
+STEP 1: Inspect the existing project folder and environment.
+
+STEP 2: Check whether Node.js, npm and other required tools are installed.
+
+STEP 3: Create the project structure.
+
+STEP 4: Initialize the frontend.
+
+STEP 5: Initialize the backend.
+
+STEP 6: Install all necessary dependencies.
+
+STEP 7: Create the database connection.
+
+STEP 8: Create database models.
+
+STEP 9: Implement authentication.
+
+STEP 10: Develop the landing page and all frontend pages.
+
+STEP 11: Implement the ride booking system.
+
+STEP 12: Implement gender preference matching.
+
+STEP 13: Implement route compatibility logic.
+
+STEP 14: Implement dynamic fare splitting.
+
+STEP 15: Implement individual ride booking.
+
+STEP 16: Implement driver dashboard.
+
+STEP 17: Implement admin dashboard.
+
+STEP 18: Integrate maps.
+
+STEP 19: Connect frontend and backend.
+
+STEP 20: Test all major functionalities.
+
+STEP 21: Fix all errors.
+
+STEP 22: Prepare the application for college submission.
+
+# 15. IMPORTANT INSTRUCTIONS FOR ANTIGRAVITY
+
+Follow these rules strictly:
+
+1. Do not assume I know programming.
+2. Do not ask me to write code manually.
+3. Create and modify project files yourself.
+4. Explain what you are doing in simple Hinglish after each major step.
+5. Before installing dependencies, explain their purpose.
+6. Never skip important setup steps.
+7. Do not leave buttons non-functional.
+8. Do not create dummy pages and claim that the project is complete.
+9. Use a working demonstration flow wherever an external API or service is unavailable.
+10. Test the complete application.
+11. Fix errors instead of just reporting them.
+12. Do not delete existing project files without checking their contents.
+13. Do not expose API keys, passwords or secrets.
+14. Keep the code clean and organized.
+15. Maintain a README.md file explaining the project, installation and execution.
+
+If you need an API key, database configuration or any external account, explain exactly what is required. Do not invent credentials.
+
+# 16. COLLEGE SUBMISSION REQUIREMENTS
+
+Prepare the following:
+
+- Complete working project.
+- Professional frontend.
+- Functional backend.
+- Database structure.
+- Working ride booking demonstration.
+- Ride matching demonstration.
+- Fare splitting demonstration.
+- Gender preference demonstration.
+- Individual ride demonstration.
+- Admin dashboard.
+- README.md.
+- Project architecture explanation.
+- Features documentation.
+- API documentation.
+- Screenshots checklist.
+- Viva questions and answers.
+
+# 17. FINAL EXECUTION
+
+Start by inspecting my current workspace.
+
+Do not generate the entire project in one unstructured code dump.
+
+Build it module by module, verify each module and continue to the next one.
+
+Prioritize a functional MVP for today's college submission:
+
+1. Landing page.
+2. Login/register demonstration.
+3. Passenger ride booking.
+4. Gender preference selection.
+5. Ride matching demonstration.
+6. Fair fare calculation.
+7. Individual ride option.
+8. Booking confirmation.
+
+After completing the MVP, work on the remaining modules.
+
+**YOUR MAIN RESPONSIBILITY: Build FairSplit Ride as a complete, professional, functional college project. I am a beginner, so handle the technical implementation and guide me through every step in simple Hinglish. Start now by inspecting my workspace.**
